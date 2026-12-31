@@ -771,7 +771,7 @@
 <body data-theme="velvet">
 
     <audio id="bg-music" loop preload="auto">
-        <source src="romantic-piano.mp3" type="audio/mpeg">
+        <source src="beautiful.mp3" type="audio/mpeg">
     </audio>
 
     <div class="bg-aura"></div>
@@ -922,7 +922,7 @@
                 launchGravity: 0.14
             },
             audio: {
-                musicVolume: 0.52,
+                musicVolume: 0.58,
                 chimeVolume: 0.22,
                 popVolume: 0.2
             }
@@ -1583,9 +1583,9 @@
                 clearInterval(heroTimer);
                 AudioSys.init();
 
-                bgMusic.volume = 0.01;
+                bgMusic.volume = 0.05;
                 bgMusic.play().then(() => {
-                    gsap.to(bgMusic, { volume: SETTINGS.audio.musicVolume, duration: 3.5 });
+                    gsap.to(bgMusic, { volume: SETTINGS.audio.musicVolume, duration: 1.0 });
                 }).catch(() => {});
 
                 gsap.to('#intro-stage', {
@@ -1616,7 +1616,7 @@
                         gsap.to(el, { scale: 1.75, opacity: 0, duration: 0.45, delay: 0.5, ease: 'power2.in' });
                         if (count <= 3) rockets.push(new Rocket(false));
                         count--;
-                        this.timers.push(setTimeout(tick, 950));
+                        this.timers.push(setTimeout(tick, 1180));
                     } else {
                         AudioSys.playChime(1046.5, 1.6);
                         el.textContent = '2027';
