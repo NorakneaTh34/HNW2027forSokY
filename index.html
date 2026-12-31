@@ -14,7 +14,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Kantumruy+Pro:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -322,16 +322,17 @@
             to { background-position: 220% center; }
         }
 
-        .khmer-greeting {
-            font-family: 'Kantumruy Pro', sans-serif;
-            font-size: clamp(1.38rem, 4vw, 2.3rem);
-            font-weight: 700;
+        .intro-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.9rem, 5vw, 2.9rem);
+            font-weight: 600;
             margin: 4px 0 6px;
-            line-height: 1.45;
+            line-height: 1.2;
+            letter-spacing: 0.04em;
             text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
         }
 
-        body[data-theme="blush"] .khmer-greeting {
+        body[data-theme="blush"] .intro-title {
             text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
         }
 
@@ -519,24 +520,13 @@
             transform: translateY(12px);
         }
 
-        .wish-khmer {
-            font-family: 'Kantumruy Pro', sans-serif;
-            font-size: clamp(1.02rem, 3vw, 1.24rem);
-            line-height: 1.85;
-            color: var(--text-primary);
-            margin: 6px 0 14px;
-            font-weight: 700;
-            opacity: 0;
-            transform: translateY(16px);
-        }
-
         .wish-english {
-            font-size: clamp(0.88rem, 2.3vw, 0.98rem);
-            line-height: 1.72;
+            font-size: clamp(0.98rem, 2.6vw, 1.1rem);
+            line-height: 1.85;
             color: var(--text-secondary);
-            margin: 0 0 18px;
+            margin: 8px 0 22px;
             font-weight: 300;
-            max-width: 430px;
+            max-width: 420px;
             opacity: 0;
             transform: translateY(16px);
         }
@@ -816,7 +806,7 @@
             </div>
 
             <div class="year-badge">2027</div>
-            <h2 class="khmer-greeting">អបអរសាទរឆ្នាំថ្មី ២០២៧ អូនសម្លាញ់</h2>
+            <h2 class="intro-title">Happy New Year</h2>
             <p class="sub-header">For My Babe, Sok Y</p>
 
             <button class="reveal-btn" id="reveal-btn" type="button">Open Your Gift</button>
@@ -842,14 +832,6 @@
                 </div>
 
                 <div class="card-badge" id="card-badge">&hearts; 2027 &bull; For Sok Y &hearts;</div>
-
-                <h2 class="wish-khmer" id="txt1">
-                    អូនសម្លាញ់ អរគុណណាស់ដែលអូនចូលមកក្នុងជីវិតបង<br>
-                    ហើយតែងតែនៅក្បែរបងគ្រប់ពេល។<br>
-                    ឆ្នាំថ្មី ២០២៧ នេះ បងជូនពរអូនឱ្យសុខភាពល្អ<br>
-                    សប្បាយចិត្តរាល់ថ្ងៃ និងសំណាងល្អគ្រប់រឿង។<br>
-                    បងនៅទីនេះជាមួយអូនរហូត។
-                </h2>
 
                 <p class="wish-english" id="txt2">
                     Happy New Year 2027, Sok Y. Thank you for coming into my life and staying by my side. I’m really grateful for you, for every laugh and every little moment we shared. Wishing you good health, lots of happiness, and everything you’ve been hoping for in 2027. I’ll always be here for you.
@@ -1654,13 +1636,12 @@
             revealCard() {
                 gsap.fromTo('#card', { autoAlpha: 0, scale: 0.9, y: 24 }, { autoAlpha: 1, scale: 1, y: 0, duration: 1.2, ease: 'power3.out' });
                 gsap.to('#card-portrait', { opacity: 1, scale: 1, duration: 0.85, delay: 0.2, ease: 'back.out(1.5)' });
-                gsap.to('#card-badge', { opacity: 1, y: 0, duration: 0.7, delay: 0.38 });
-                gsap.to('#txt1', { opacity: 1, y: 0, duration: 0.95, delay: 0.65, ease: 'power2.out' });
-                gsap.to('#txt2', { opacity: 1, y: 0, duration: 0.95, delay: 1.05, ease: 'power2.out' });
-                gsap.to('#mini-strip', { opacity: 1, y: 0, duration: 0.8, delay: 1.35, ease: 'power2.out' });
-                gsap.to('#gold-divider', { width: '64%', duration: 0.85, delay: 1.55, ease: 'power2.inOut' });
-                gsap.to('#txt3', { opacity: 1, y: 0, duration: 0.9, delay: 1.75, ease: 'power2.out' });
-                gsap.to('#card-actions', { opacity: 1, y: 0, duration: 0.8, delay: 2.05, ease: 'power2.out' });
+                gsap.to('#card-badge', { opacity: 1, y: 0, duration: 0.7, delay: 0.35 });
+                gsap.to('#txt2', { opacity: 1, y: 0, duration: 0.95, delay: 0.65, ease: 'power2.out' });
+                gsap.to('#mini-strip', { opacity: 1, y: 0, duration: 0.8, delay: 1.0, ease: 'power2.out' });
+                gsap.to('#gold-divider', { width: '64%', duration: 0.85, delay: 1.25, ease: 'power2.inOut' });
+                gsap.to('#txt3', { opacity: 1, y: 0, duration: 0.9, delay: 1.45, ease: 'power2.out' });
+                gsap.to('#card-actions', { opacity: 1, y: 0, duration: 0.8, delay: 1.75, ease: 'power2.out' });
 
                 this.ambientInterval = setInterval(() => {
                     if (Math.random() > 0.4) rockets.push(new Rocket(false));
@@ -1670,10 +1651,10 @@
             replay() {
                 this.clearTimers();
                 polaroidStage.innerHTML = '';
-                gsap.killTweensOf(['#card', '#card-portrait', '#card-badge', '#txt1', '#txt2', '#mini-strip', '#gold-divider', '#txt3', '#card-actions', '#countdown', '#countdown-label']);
+                gsap.killTweensOf(['#card', '#card-portrait', '#card-badge', '#txt2', '#mini-strip', '#gold-divider', '#txt3', '#card-actions', '#countdown', '#countdown-label']);
                 gsap.set('#card', { autoAlpha: 0, scale: 0.9, y: 24 });
                 gsap.set('#card-portrait', { opacity: 0, scale: 0.85 });
-                gsap.set(['#card-badge', '#txt1', '#txt2', '#mini-strip', '#txt3', '#card-actions'], { opacity: 0, y: 14 });
+                gsap.set(['#card-badge', '#txt2', '#mini-strip', '#txt3', '#card-actions'], { opacity: 0, y: 14 });
                 gsap.set('#gold-divider', { width: 0 });
                 cardEl.style.transform = '';
                 this.countdown();
