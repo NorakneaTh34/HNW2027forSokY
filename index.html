@@ -922,7 +922,7 @@
                 launchGravity: 0.14
             },
             audio: {
-                musicVolume: 0.62,
+                musicVolume: 0.36,
                 chimeVolume: 0.22,
                 popVolume: 0.2
             }
@@ -1583,9 +1583,9 @@
                 clearInterval(heroTimer);
                 AudioSys.init();
 
-                bgMusic.volume = 0.28;
+                bgMusic.volume = 0;
                 bgMusic.play().then(() => {
-                    gsap.to(bgMusic, { volume: SETTINGS.audio.musicVolume, duration: 0.35, ease: 'power2.out' });
+                    gsap.to(bgMusic, { volume: SETTINGS.audio.musicVolume, duration: 3.0, ease: 'power1.inOut' });
                 }).catch(() => {});
 
                 gsap.to('#intro-stage', {
